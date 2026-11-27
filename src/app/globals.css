@@ -1,0 +1,514 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* Brand tokens — single accent system for consistency */
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-deep: var(--brand-deep);
+  --color-success: var(--success);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  /* Legacy neon-* aliases — all map to brand orange for consistency.
+     Keeps existing utilities (bg-neon-*, text-neon-*, from-neon-*)
+     working without refactoring every component. */
+  --color-neon-orange: var(--brand);
+  --color-neon-blue: var(--brand);
+  --color-neon-magenta: var(--brand);
+  --color-neon-violet: var(--brand);
+  --color-neon-cyan: var(--brand);
+  --color-neon-green: var(--success);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ============================================================
+   OTAKU BAZAAR — Clean Light Theme
+   White-transparent global background over a warm off-white base.
+   Single orange brand accent. Soft elevation shadows.
+   ============================================================ */
+
+:root {
+  --radius: 0.85rem;
+
+  /* Light theme — warm off-white surfaces, dark text, visible borders */
+  --background: oklch(0.95 0.004 70);    /* warm off-white, dark enough for white cards to lift */
+  --foreground: oklch(0.16 0.008 280);   /* near-black, slight cool */
+  --card: oklch(1 0 0);                  /* pure white cards — contrasts with bg */
+  --card-foreground: oklch(0.16 0.008 280);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.16 0.008 280);
+  /* Primary = warm orange — slightly deeper for AA contrast on white */
+  --primary: oklch(0.62 0.20 50);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.93 0.005 70);
+  --secondary-foreground: oklch(0.20 0.005 280);
+  --muted: oklch(0.93 0.005 70);
+  --muted-foreground: oklch(0.44 0.010 280); /* darker for readable secondary text */
+  --accent: oklch(0.92 0.012 65);        /* soft warm tint, more visible */
+  --accent-foreground: oklch(0.20 0.005 280);
+  --destructive: oklch(0.52 0.16 32);    /* muted rust */
+  --border: oklch(0.72 0.022 65);        /* brighter, warmer edge — clearly visible on white cards */
+  --input: oklch(0.74 0.022 65);         /* match border for visible input fields */
+  --ring: oklch(0.62 0.20 50);
+
+  /* Brand — warm orange, slightly deepened for stronger visibility on white */
+  --brand: #f97a18;
+  --brand-soft: #fba75a;
+  --brand-deep: #e04e00;
+  /* Success — emerald, reserved only for positive states */
+  --success: #10b981;
+
+  /* Surface = the white-ish base shown through transparent body */
+  --surface: #f5f5f4;     /* matches --background for seamless base */
+  --surface-2: #e9e9e7;   /* clearly deeper for elevated panels */
+
+  --chart-1: #f97a18;
+  --chart-2: #fba75a;
+  --chart-3: #e04e00;
+  --chart-4: #94a3b8;
+  --chart-5: #cbd5e1;
+
+  --sidebar: oklch(0.97 0.004 70);
+  --sidebar-foreground: oklch(0.16 0.008 280);
+  --sidebar-primary: oklch(0.62 0.20 50);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.93 0.012 65);
+  --sidebar-accent-foreground: oklch(0.20 0.005 280);
+  --sidebar-border: oklch(0.72 0.022 65);
+  --sidebar-ring: oklch(0.62 0.20 50);
+}
+
+.dark {
+  /* Calm charcoal background — neutral, no hue bias */
+  --background: oklch(0.14 0.005 280);
+  --foreground: oklch(0.96 0.003 280);
+  /* Lifted surface for cards */
+  --card: oklch(0.18 0.006 280);
+  --card-foreground: oklch(0.96 0.003 280);
+  --popover: oklch(0.16 0.007 280);
+  --popover-foreground: oklch(0.96 0.003 280);
+  /* Primary = warm orange — the single brand accent */
+  --primary: oklch(0.72 0.17 55);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.22 0.006 280);
+  --secondary-foreground: oklch(0.96 0.003 280);
+  --muted: oklch(0.21 0.006 280);
+  --muted-foreground: oklch(0.66 0.008 280);
+  --accent: oklch(0.24 0.008 280);
+  --accent-foreground: oklch(0.96 0.003 280);
+  --destructive: oklch(0.58 0.12 35);
+  --border: oklch(0.40 0.014 280);       /* brighter, lighter edge — clearly visible on dark cards */
+  --input: oklch(0.32 0.012 280);        /* match border for visible input fields */
+  --ring: oklch(0.72 0.17 55);
+
+  /* Brand — warm orange, slightly deepened for stronger visibility */
+  --brand: #f97a18;
+  --brand-soft: #fba75a;
+  --brand-deep: #e04e00;
+  /* Success — emerald, only for positive semantic states */
+  --success: #34d399;
+
+  --surface: #0b0c10;
+  --surface-2: #13151b;
+
+  --chart-1: #f97a18;
+  --chart-2: #fba75a;
+  --chart-3: #e04e00;
+  --chart-4: #64748b;
+  --chart-5: #94a3b8;
+
+  --sidebar: oklch(0.16 0.006 280);
+  --sidebar-foreground: oklch(0.96 0.003 280);
+  --sidebar-primary: oklch(0.72 0.17 55);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.22 0.006 280);
+  --sidebar-accent-foreground: oklch(0.96 0.003 280);
+  --sidebar-border: oklch(0.36 0.012 280);
+  --sidebar-ring: oklch(0.72 0.17 55);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  /* Smooth scrolling — Lenis handles momentum, this handles anchor jumps */
+  html {
+    scroll-behavior: smooth;
+    /* Required for Lenis */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Lenis smooth scroll required styles */
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
+  /* Transparent global background — html holds the warm off-white base,
+     body is transparent so the particle canvas + ambient gradients show
+     through. White-ish, airy, layered. */
+  html {
+    background-color: var(--surface);
+    color: var(--foreground);
+    /* Soft warm ambient glow at the top — visible on light bg */
+    background-image:
+      radial-gradient(1200px 600px at 50% -10%, rgba(251, 146, 60, 0.10), transparent 70%);
+    background-attachment: fixed;
+  }
+  body {
+    background-color: transparent;
+    color: var(--foreground);
+    font-feature-settings: "ss01", "ss02";
+  }
+
+  /* Refined scrollbar — single accent color, no gradient */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface-2);
+    border-radius: 999px;
+    border: 2px solid var(--background);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--brand);
+  }
+
+  /* Better text selection — brand-tinted */
+  ::selection {
+    background: rgba(251, 146, 60, 0.25);
+    color: var(--foreground);
+  }
+}
+
+/* ============================================================
+   Utility classes — clean, consistent, no neon
+   ============================================================ */
+
+@layer utilities {
+
+  /* Brand text gradient — orange to deep orange, monochrome family */
+  .text-neon-gradient {
+    background: linear-gradient(120deg, var(--brand-soft), var(--brand) 50%, var(--brand-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Legacy aliases — all map to brand orange for consistency */
+  .text-neon-orange { color: var(--brand); }
+  .text-neon-blue    { color: var(--brand); }
+  .text-neon-green   { color: var(--success); }
+  .text-neon-cyan    { color: var(--brand); }
+  .text-neon-violet  { color: var(--brand); }
+  .text-neon-magenta { color: var(--brand); }
+
+  .bg-surface        { background-color: var(--surface); }
+  .bg-surface-2      { background-color: var(--surface-2); }
+
+  .border-neon-orange { border-color: var(--brand); }
+  .border-neon-blue    { border-color: var(--brand); }
+  .border-neon-green   { border-color: var(--success); }
+
+  /* Soft elevation shadows — light theme appropriate, no heavy black */
+  .glow-orange {
+    box-shadow:
+      0 0 0 1px rgba(251, 146, 60, 0.20),
+      0 8px 24px -10px rgba(251, 146, 60, 0.25),
+      0 12px 32px -16px rgba(15, 23, 42, 0.08);
+  }
+  .glow-blue {
+    box-shadow:
+      0 0 0 1px rgba(251, 146, 60, 0.15),
+      0 8px 24px -10px rgba(251, 146, 60, 0.18),
+      0 12px 32px -16px rgba(15, 23, 42, 0.06);
+  }
+  .glow-green {
+    box-shadow:
+      0 0 0 1px rgba(16, 185, 129, 0.22),
+      0 8px 24px -10px rgba(16, 185, 129, 0.20),
+      0 12px 32px -16px rgba(15, 23, 42, 0.06);
+  }
+  .glow-soft {
+    box-shadow: 0 6px 24px -10px rgba(15, 23, 42, 0.10);
+  }
+
+  /* Search bar — subtle ambient glow at rest, warmer on focus.
+     `input.` prefix raises specificity so it composes over the
+     Input base's shadow-xs and focus ring without !important. */
+  input.search-glow {
+    box-shadow:
+      0 0 0 1px rgba(251, 146, 60, 0.08),
+      0 2px 10px -4px rgba(251, 146, 60, 0.16);
+  }
+  input.search-glow:focus-visible {
+    box-shadow:
+      0 0 0 1px rgba(251, 146, 60, 0.35),
+      0 0 0 4px rgba(251, 146, 60, 0.12),
+      0 6px 20px -8px rgba(251, 146, 60, 0.30);
+  }
+
+  /* Hover lift — subtle, satisfying micro-interaction */
+  .hover-glow {
+    transition: box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.3s ease;
+  }
+  .hover-glow:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 0 0 1px rgba(251, 146, 60, 0.22),
+      0 12px 28px -10px rgba(251, 146, 60, 0.22),
+      0 20px 40px -20px rgba(15, 23, 42, 0.12);
+  }
+
+  /* Subtle grid backdrop — kept for hero only, light-theme tuned */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(251, 146, 60, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Soft spinning halo behind hero — single brand color, low intensity */
+  .halo-spin::before {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    background: conic-gradient(
+      from 0deg,
+      var(--brand-soft),
+      var(--brand),
+      var(--brand-deep),
+      var(--brand),
+      var(--brand-soft)
+    );
+    filter: blur(90px);
+    opacity: 0.28;
+    animation: spin 18s linear infinite;
+    z-index: -1;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes pulse-neon {
+    0%, 100% { opacity: 0.92; filter: brightness(1); }
+    50%      { opacity: 1;    filter: brightness(1.08); }
+  }
+  .animate-pulse-neon { animation: pulse-neon 3s ease-in-out infinite; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+  }
+  .animate-float { animation: float 6s ease-in-out infinite; }
+
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(251, 146, 60, 0.10) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  .scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+
+  .clip-neon {
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 92% 100%, 0 100%);
+  }
+}
+
+/* ============================================================
+   Magic Wand cursor — a glowing wand whose star tip tracks the
+   pointer, leaving a twinkle trail and bursting sparkles on click.
+   Active only on fine-pointer (mouse) devices that can hover.
+   Touch / coarse pointers keep their native behaviour.
+   ============================================================ */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  /* Hide the native cursor so the wand replaces it. */
+  *,
+  *::before,
+  *::after {
+    cursor: none !important;
+  }
+  /* …except over text fields, where the native I-beam is clearer than
+     any custom approximation. The wand hides over these (see
+     data-mode="text" below) so only the I-beam shows. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="range"]):not([type="image"]),
+  textarea,
+  [contenteditable=""],
+  [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
+.custom-cursor-root {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.custom-cursor-root[data-shown="true"] {
+  opacity: 1;
+}
+@media (hover: none), (any-pointer: coarse), (max-width: 767px) {
+  .custom-cursor-root {
+    display: none !important;
+  }
+}
+
+/* Position wrapper — transform is set every frame by JS, so NO transition
+   here (the wand must track the pointer, not lag via CSS). */
+.cursor-pos {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+/* The wand visual — rotate/scale (flick on click, tilt on hover) come from
+   inline style and animate via the transition below. transform-origin is the
+   star tip (12,12 in a 40px box); the negative margin offsets the box so that
+   star tip lands exactly on the pointer. */
+.cursor-wand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  margin: -12px 0 0 -12px;
+  transform-origin: 12px 12px;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.25s ease;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--brand) 70%, transparent))
+    drop-shadow(0 0 1px #fff7e6);
+}
+/* Hovering interactive content → brighter star + tilt (tilt via inline style). */
+.cursor-wand[data-mode="hover"] {
+  filter: drop-shadow(0 0 9px var(--brand)) drop-shadow(0 0 3px #fff7e6);
+}
+/* Click → brightest burst glow. */
+.cursor-wand[data-pressed="true"] {
+  filter: drop-shadow(0 0 12px var(--brand)) drop-shadow(0 0 5px #ffd76b);
+}
+/* Over text fields the wand hides so the native I-beam leads. */
+.cursor-wand[data-mode="text"] {
+  opacity: 0;
+}
+
+/* Sparkle particle pool — each span is a gold twinkle star (CSS clip-path,
+   no image file). Transforms/opacity are written each frame by JS. */
+.cursor-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cursor-spark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  opacity: 0;
+  will-change: transform, opacity;
+  background: radial-gradient(
+    circle,
+    #fff7e6 0%,
+    #ffd76b 45%,
+    #f97a18 100%
+  );
+  clip-path: polygon(
+    50% 0%,
+    61% 39%,
+    100% 50%,
+    61% 61%,
+    50% 100%,
+    39% 61%,
+    0% 50%,
+    39% 39%
+  );
+  filter: drop-shadow(0 0 2px color-mix(in srgb, var(--brand) 80%, transparent));
+}
+
+/* Respect reduced motion: no flick/tilt animation, wand snaps to pointer
+   (trail + burst are also disabled in JS). */
+@media (prefers-reduced-motion: reduce) {
+  .cursor-wand {
+    transition: none !important;
+  }
+}
